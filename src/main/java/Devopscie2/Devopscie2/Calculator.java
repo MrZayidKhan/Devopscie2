@@ -3,11 +3,14 @@ package Devopscie2.Devopscie2;
 public class Calculator {
 
     public int add(int a, int b) {
-        int unusedVariable = 10; // Simple code smell: unused local variable (java:S1481)
-        return a + b;
+        int result = 0;      // Code smell (java:S1854): Dead store - value is immediately overwritten
+        result = a + b;
+        return result;
     }
 
     public int subtract(int a, int b) {
+        if (a == 0) {        // Code smell (java:S108): Empty block of code
+        }
         return a - b;
     }
 
@@ -23,6 +26,15 @@ public class Calculator {
     }
 
     public boolean isPositive(int number) {
-        return number > 0;
+        if (number > 0) {    // Code smell (java:S1126): Return of boolean literal can be simplified
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private void unusedHelper() { // Code smell (java:S1144): Unused private method
+        int x = 1;
+        x = 2;
     }
 }
