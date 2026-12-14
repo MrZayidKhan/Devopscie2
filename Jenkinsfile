@@ -1,49 +1,56 @@
-public class Calculator {
+pipeline {
+    agent any
 
-    // Code Smell 1: Unused private field (java:S1068)
-    private int unusedCounter = 0;
-
-    public int add(int a, int b) {
-        // Code Smell 2: Unused local variable (java:S1481)
-        int tempResult = 0;
-        
-        // Code Smell 3: System.out instead of a logger (java:S106)
-        System.out.println("Performing calculation...");
-        return a + b;
+    tools {
+        jdk 'JDK25'
+        maven 'Maven3'
     }
 
-    public int subtract(int a, int b) {
-        // Code Smell 4: Duplicated string literal (java:S1192)
-        System.out.println("Performing calculation...");
-        return a - b;
-    }
-
-    public int multiply(int a, int b) {
-        // Code Smell 5: Empty conditional block (java:S108)
-        if (a == 0) {
-        }
-        System.out.println("Performing calculation...");
-        return a * b;
-    }
-
-    public double divide(int a, int b) {
-        if (b == 0) {
-            throw new IllegalArgumentException("Division by zero is not allowed");
-        }
-        // Code Smell 6: Commented-out code (java:S125)
-        // int oldDivision = a / b;
-        // return oldDivision;
-        System.out.println("Performing calculation...");
-        return (double) a / b;
-    }
-
-    // Code Smell 7: Unused private helper method with high cognitive/redundant logic (java:S1144)
-    private void deadHelperMethod() {
-        String msg = "Performing calculation...";
-        if (msg != null) {
-            if (msg.length() > 0) {
-                // nested block
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/MrZayidKhan/Devopscie2.git'
             }
+        }
+
+        stage('Build') {
+            steps {
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2 -Dsonar.projectName=Devopscie2 -Dsonar.token=%SONAR_AUTH_TOKEN%'
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                bat 'mvn package'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI pipeline and SonarQube analysis completed successfully.'
+        }
+        failure {
+            echo 'CI pipeline failed. Check Console Output.'
+        }
+        always {
+            junit testResults: 'target/surefire-reports/*.xml', allowEmptyResults: true
+            archiveArtifacts artifacts: 'target/*.jar', allowEmptyArchive: true
         }
     }
 }
