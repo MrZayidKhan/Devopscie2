@@ -1,11 +1,15 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven3'
+    }
+
     stages {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/MrZayidKhan/maven-github.git'
+                    url: 'https://github.com/MrZayidKhan/Devopscie2.git'
             }
         }
 
