@@ -13,8 +13,8 @@
         <maven.compiler.target>17</maven.compiler.target>
 
         <!-- SonarQube Configuration -->
-        <sonar.projectKey>Simple-Calculator</sonar.projectKey>
-        <sonar.projectName>Simple Calculator</sonar.projectName>
+        <sonar.projectKey>Devopscie2</sonar.projectKey>
+        <sonar.projectName>Devopscie2</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
     </properties>
 
@@ -30,14 +30,14 @@
 
     <build>
         <plugins>
-            <!-- Compiler Plugin -->
+            <!-- Maven Compiler Plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.11.0</version>
             </plugin>
 
-            <!-- Surefire Plugin (Required to run JUnit 5 tests during mvn test / verify) -->
+            <!-- Maven Surefire Plugin (Runs JUnit 5 tests) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
